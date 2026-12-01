@@ -6,9 +6,9 @@
 /*                       https://gurp.cc
 /* -------------------------------------------------------------
 /*  Dumped With     : gurpDumper
-/*  Roblox Version  : version-2c6fd5e09aaf4cfa
+/*  Roblox Version  : version-a6be0dc9d0dd480e
 /*  Dumper Version  : 1.3.0
-/*  Dumped At       : 18:15 29/11/2026 (GMT)
+/*  Dumped At       : 18:08 01/12/2026 (GMT)
 /*  Total Offsets   : 41
 /* -------------------------------------------------------------
 /*  Join the discord!
@@ -17,7 +17,7 @@
 */
 
 namespace Offsets {
-    inline std::string ClientVersion = "version-2c6fd5e09aaf4cfa";
+    inline std::string ClientVersion = "version-a6be0dc9d0dd480e";
 
     namespace Attribute {
          inline constexpr uintptr_t TypeIdRva = 0x867113C;
@@ -37,7 +37,7 @@ namespace Offsets {
     }
 
     namespace FastClusterEntity {
-         inline constexpr uintptr_t VTableRva = 0x70B42E0;
+         inline constexpr uintptr_t VTableRva = 0x7220F20;
          inline constexpr uintptr_t RenderQueueId = 0x10;
          inline constexpr uintptr_t TechniqueArrayPtr = 0x70;
          inline constexpr uintptr_t ClusterNode = 0x8;
@@ -78,15 +78,15 @@ namespace Offsets {
 
     namespace WorldRoot {
          inline constexpr uintptr_t BoundFnOffset = 0xB0;
-         inline constexpr uintptr_t RaycastDescriptorRva = 0x858FBE0;
-         inline constexpr uintptr_t FindPartOnRayDescriptorRva = 0x8590780;
-         inline constexpr uintptr_t FindPartOnRayWithIgnoreListDescriptorRva = 0x8590860;
-         inline constexpr uintptr_t FindPartOnRayWithWhitelistDescriptorRva = 0x8590940;
-         inline constexpr uintptr_t RaycastCachedTerrainDescriptorRva = 0x858F0C0;
+         inline constexpr uintptr_t RaycastDescriptorRva = 0x86FB760;
+         inline constexpr uintptr_t FindPartOnRayDescriptorRva = 0x86FC300;
+         inline constexpr uintptr_t FindPartOnRayWithIgnoreListDescriptorRva = 0x86FC3E0;
+         inline constexpr uintptr_t FindPartOnRayWithWhitelistDescriptorRva = 0x86FC4C0;
+         inline constexpr uintptr_t RaycastCachedTerrainDescriptorRva = 0x86FAC40;
          inline constexpr uintptr_t RaycastBatchedDescriptorRva = 0x0;
          inline constexpr uintptr_t RaycastTerrainDescriptorRva = 0x0;
-         inline constexpr uintptr_t BlockcastDescriptorRva = 0x858F270;
-         inline constexpr uintptr_t ShapecastDescriptorRva = 0x858FE60;
-         inline constexpr uintptr_t SpherecastDescriptorRva = 0x85900F0;
+         inline constexpr uintptr_t BlockcastDescriptorRva = 0x86FADF0;
+         inline constexpr uintptr_t ShapecastDescriptorRva = 0x86FB9E0;
+         inline constexpr uintptr_t SpherecastDescriptorRva = 0x86FBC70;
     }
 }
