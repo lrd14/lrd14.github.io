@@ -39,7 +39,7 @@ namespace Offsets {
          inline constexpr uintptr_t Massless = 0x122;
          inline constexpr uintptr_t Primitive = 0x178;
          inline constexpr uintptr_t Reflectance = 0xf4;
-         inline constexpr uintptr_t Shape = 0x1c0;
+         inline constexpr uintptr_t Shape = 0x0;
          inline constexpr uintptr_t Transparency = 0x118;
     }
 
@@ -76,13 +76,17 @@ namespace Offsets {
          inline constexpr uintptr_t Size = 0x28;
     }
 
+    namespace CachedItem {
+         inline constexpr uintptr_t FileMeshData = 0x40;
+    }
+
     namespace Camera {
          inline constexpr uintptr_t CameraSubject = 0xb0;
          inline constexpr uintptr_t CameraType = 0x120;
          inline constexpr uintptr_t FieldOfView = 0x128;
          inline constexpr uintptr_t ImagePlaneDepth = 0x2d4;
-         inline constexpr uintptr_t Position = 0x0;
-         inline constexpr uintptr_t Rotation = 0x0;
+         inline constexpr uintptr_t Position = 0xe4;
+         inline constexpr uintptr_t Rotation = 0xc0;
          inline constexpr uintptr_t Viewport = 0x284;
          inline constexpr uintptr_t ViewportSize = 0x2c4;
     }
@@ -117,13 +121,13 @@ namespace Offsets {
     }
 
     namespace DataModel {
-         inline constexpr uintptr_t CreatorId = 0x0;
-         inline constexpr uintptr_t GameId = 0x0;
+         inline constexpr uintptr_t CreatorId = 0x190;
+         inline constexpr uintptr_t GameId = 0x198;
          inline constexpr uintptr_t GameLoaded = 0x5b8;
          inline constexpr uintptr_t JobId = 0x108;
-         inline constexpr uintptr_t PlaceId = 0x0;
+         inline constexpr uintptr_t PlaceId = 0x1a0;
          inline constexpr uintptr_t PlaceVersion = 0x1bc;
-         inline constexpr uintptr_t PrimitiveCount = 0x1a5;
+         inline constexpr uintptr_t PrimitiveCount = 0x430;
          inline constexpr uintptr_t ScriptContext = 0x440;
          inline constexpr uintptr_t ServerIP = 0x5a0;
          inline constexpr uintptr_t ToRenderView1 = 0x1d8;
@@ -155,14 +159,23 @@ namespace Offsets {
     }
 
     namespace FakeDataModel {
-         inline constexpr uintptr_t Pointer = 0x8f64f10;
+         inline constexpr uintptr_t Pointer = 0x8f87688;
          inline constexpr uintptr_t RealDataModel = 0x1f8;
+    }
+
+    namespace FileMeshData {
+         inline constexpr uintptr_t AABBMax = 0x18c;
+         inline constexpr uintptr_t AABBMin = 0x180;
+         inline constexpr uintptr_t Faces = 0x30;
+         inline constexpr uintptr_t FacesEnd = 0x38;
+         inline constexpr uintptr_t Vertices = 0x0;
+         inline constexpr uintptr_t VerticesEnd = 0x8;
     }
 
     namespace GuiBase2D {
          inline constexpr uintptr_t AbsolutePosition = 0xf4;
          inline constexpr uintptr_t AbsoluteRotation = 0xd0;
-         inline constexpr uintptr_t AbsoluteSize = 0x0;
+         inline constexpr uintptr_t AbsoluteSize = 0xfc;
     }
 
     namespace GuiObject {
@@ -178,8 +191,12 @@ namespace Offsets {
          inline constexpr uintptr_t Size = 0x2c8;
          inline constexpr uintptr_t Text = 0xa30;
          inline constexpr uintptr_t TextColor3 = 0xae0;
-         inline constexpr uintptr_t Visible = 0x72d;
+         inline constexpr uintptr_t Visible = 0x730;
          inline constexpr uintptr_t ZIndex = 0x33c;
+    }
+
+    namespace HandleAdornment {
+         inline constexpr uintptr_t CFrame = 0x100;
     }
 
     namespace Humanoid {
@@ -195,7 +212,7 @@ namespace Offsets {
          inline constexpr uintptr_t Health = 0x184;
          inline constexpr uintptr_t HealthDisplayDistance = 0x17c;
          inline constexpr uintptr_t HealthDisplayType = 0x180;
-         inline constexpr uintptr_t HipHeight = 0x0;
+         inline constexpr uintptr_t HipHeight = 0x188;
          inline constexpr uintptr_t HumanoidRootPart = 0x460;
          inline constexpr uintptr_t HumanoidState = 0x8a8;
          inline constexpr uintptr_t HumanoidStateID = 0x20;
@@ -211,7 +228,6 @@ namespace Offsets {
          inline constexpr uintptr_t NameDisplayDistance = 0x1a8;
          inline constexpr uintptr_t NameOcclusion = 0x1ac;
          inline constexpr uintptr_t PlatformStand = 0x1d5;
-         inline constexpr uintptr_t PlatformStatePointer = 0xb0fa926e;
          inline constexpr uintptr_t RequiresNeck = 0x1d6;
          inline constexpr uintptr_t RigType = 0x1b8;
          inline constexpr uintptr_t SeatPart = 0xf0;
@@ -233,6 +249,21 @@ namespace Offsets {
          inline constexpr uintptr_t NameContainer = 0x68;
          inline constexpr uintptr_t Parent = 0x60;
          inline constexpr uintptr_t This = 0x8;
+    }
+
+    namespace JointInstance {
+         inline constexpr uintptr_t Part0 = 0x100;
+         inline constexpr uintptr_t Part1 = 0x110;
+    }
+
+    namespace LRUHolder {
+         inline constexpr uintptr_t MemEnforcedLRUCache = 0x20;
+    }
+
+    namespace LRUNode {
+         inline constexpr uintptr_t AssetID = 0x10;
+         inline constexpr uintptr_t CachedItem = 0x40;
+         inline constexpr uintptr_t Next = 0x0;
     }
 
     namespace Lighting {
@@ -290,23 +321,17 @@ namespace Offsets {
          inline constexpr uintptr_t WoodPlanks = 0x15;
     }
 
-    namespace MeshContentProvider {
-         inline constexpr uintptr_t AssetID = 0x10;
-         inline constexpr uintptr_t Cache = 0xf0;
-         inline constexpr uintptr_t LRUCache = 0x20;
-         inline constexpr uintptr_t MeshData = 0x40;
-         inline constexpr uintptr_t ToMeshData = 0x40;
+    namespace MemEnforcedLRUCache {
+         inline constexpr uintptr_t Head = 0x8;
     }
 
-    namespace MeshData {
-         inline constexpr uintptr_t FaceEnd = 0x38;
-         inline constexpr uintptr_t FaceStart = 0x30;
-         inline constexpr uintptr_t VertexEnd = 0x8;
-         inline constexpr uintptr_t VertexStart = 0x0;
+    namespace MeshContentProvider {
+         inline constexpr uintptr_t LRUHolder = 0xc0;
     }
 
     namespace MeshPart {
          inline constexpr uintptr_t MeshId = 0x310;
+         inline constexpr uintptr_t MeshSize = 0x208;
          inline constexpr uintptr_t Texture = 0x340;
     }
 
@@ -418,14 +443,14 @@ namespace Offsets {
 
     namespace RenderView {
          inline constexpr uintptr_t DeviceD3D11 = 0x0;
-        inline constexpr uintptr_t LightingValid = 0x0;
-        inline constexpr uintptr_t SkyboxValid = 0x28D;
+         inline constexpr uintptr_t LightingValid = 0x0;
+         inline constexpr uintptr_t SkyValid = 0x0;
          inline constexpr uintptr_t VisualEngine = 0x0;
     }
 
     namespace RunService {
-         inline constexpr uintptr_t HeartbeatFPS = 0xdc;
-         inline constexpr uintptr_t HeartbeatTask = 0x1f8;
+         inline constexpr uintptr_t HeartbeatFPS = 0xf0;
+         inline constexpr uintptr_t HeartbeatTask = 0x3660;
     }
 
     namespace Script {
@@ -469,7 +494,7 @@ namespace Offsets {
     }
 
     namespace SpawnLocation {
-         inline constexpr uintptr_t AllowTeamChangeOnTouch = 0x3d;
+         inline constexpr uintptr_t AllowTeamChangeOnTouch = 0x1d8;
          inline constexpr uintptr_t Enabled = 0x1d9;
          inline constexpr uintptr_t ForcefieldDuration = 0x1d0;
          inline constexpr uintptr_t Neutral = 0x1da;
@@ -482,7 +507,7 @@ namespace Offsets {
     }
 
     namespace StatsItem {
-         inline constexpr uintptr_t Value = 0x98;
+         inline constexpr uintptr_t Value = 0x1a0f0;
     }
 
     namespace SunRaysEffect {
@@ -507,7 +532,7 @@ namespace Offsets {
          inline constexpr uintptr_t JobEnd = 0xd0;
          inline constexpr uintptr_t JobName = 0x18;
          inline constexpr uintptr_t JobStart = 0xc8;
-         inline constexpr uintptr_t MaxFPS = 0x1000;
+         inline constexpr uintptr_t MaxFPS = 0xb0;
          inline constexpr uintptr_t Pointer = 0x8f17a58;
     }
 
@@ -535,7 +560,7 @@ namespace Offsets {
          inline constexpr uintptr_t Enabled = 0x4a9;
          inline constexpr uintptr_t Grip = 0x49c;
          inline constexpr uintptr_t ManualActivationOnly = 0x4aa;
-         inline constexpr uintptr_t RequiresHandle = 0x95;
+         inline constexpr uintptr_t RequiresHandle = 0x4ab;
          inline constexpr uintptr_t TextureId = 0x350;
          inline constexpr uintptr_t Tooltip = 0x458;
     }
@@ -562,11 +587,6 @@ namespace Offsets {
          inline constexpr uintptr_t Pointer = 0x8a07518;
          inline constexpr uintptr_t RenderView = 0xc50;
          inline constexpr uintptr_t ViewMatrix = 0x1b0;
-    }
-
-    namespace Weld {
-         inline constexpr uintptr_t Part0 = 0x100;
-         inline constexpr uintptr_t Part1 = 0x110;
     }
 
     namespace WeldConstraint {
