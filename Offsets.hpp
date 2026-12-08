@@ -603,13 +603,13 @@ namespace Offsets {
          inline constexpr uintptr_t CurrentCamera = 0x4b0;
          inline constexpr uintptr_t DistributedGameTime = 0x4c8;
          inline constexpr uintptr_t ReadOnlyGravity = 0x9f8;
-         inline constexpr uintptr_t World = 0x408;
+         inline constexpr uintptr_t World = 0x410;
     }
 
     namespace World {
          inline constexpr uintptr_t AirProperties = 0x228;
          inline constexpr uintptr_t FallenPartsDestroyHeight = 0x204;
-         inline constexpr uintptr_t Gravity = 0x210;
+         inline constexpr uintptr_t Gravity = 0x298;
          inline constexpr uintptr_t Primitives = 0x298;
          inline constexpr uintptr_t worldStepsPerSec = 0x870;
     }
