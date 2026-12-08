@@ -1,5 +1,5 @@
 namespace Offsets {
-    inline std::string ClientVersion = "version-a6be0dc9d0dd480e";
+    inline std::string ClientVersion = "version-70bb79661b974de9";
 
     namespace AirProperties {
          inline constexpr uintptr_t AirDensity = 0x18;
@@ -39,7 +39,7 @@ namespace Offsets {
          inline constexpr uintptr_t Massless = 0x122;
          inline constexpr uintptr_t Primitive = 0x178;
          inline constexpr uintptr_t Reflectance = 0xf4;
-         inline constexpr uintptr_t Shape = 0x0;
+         inline constexpr uintptr_t Shape = 0x1c0;
          inline constexpr uintptr_t Transparency = 0x118;
     }
 
@@ -125,7 +125,7 @@ namespace Offsets {
          inline constexpr uintptr_t GameId = 0x198;
          inline constexpr uintptr_t GameLoaded = 0x5b8;
          inline constexpr uintptr_t JobId = 0x108;
-         inline constexpr uintptr_t PlaceId = 0x1a0;
+         inline constexpr uintptr_t PlaceId = 0x1a8;
          inline constexpr uintptr_t PlaceVersion = 0x1bc;
          inline constexpr uintptr_t PrimitiveCount = 0x430;
          inline constexpr uintptr_t ScriptContext = 0x440;
@@ -159,7 +159,7 @@ namespace Offsets {
     }
 
     namespace FakeDataModel {
-         inline constexpr uintptr_t Pointer = 0x8f87688;
+         inline constexpr uintptr_t Pointer = 0x9b1ef88;
          inline constexpr uintptr_t RealDataModel = 0x1f8;
     }
 
@@ -180,18 +180,18 @@ namespace Offsets {
 
     namespace GuiObject {
          inline constexpr uintptr_t BackgroundColor3 = 0x2d8;
-         inline constexpr uintptr_t BackgroundTransparency = 0x2e4;
+         inline constexpr uintptr_t BackgroundTransparency = 0x2fc;
          inline constexpr uintptr_t BorderColor3 = 0x2e4;
-         inline constexpr uintptr_t Image = 0x670;
+         inline constexpr uintptr_t Image = 0x740;
          inline constexpr uintptr_t LayoutOrder = 0x314;
          inline constexpr uintptr_t Position = 0x2a8;
-         inline constexpr uintptr_t RichText = 0x7c8;
-         inline constexpr uintptr_t Rotation = 0xd0;
+         inline constexpr uintptr_t RichText = 0xb25;
+         inline constexpr uintptr_t Rotation = 0x32c;
          inline constexpr uintptr_t ScreenGui_Enabled = 0x0;
          inline constexpr uintptr_t Size = 0x2c8;
-         inline constexpr uintptr_t Text = 0xa30;
-         inline constexpr uintptr_t TextColor3 = 0xae0;
-         inline constexpr uintptr_t Visible = 0x730;
+         inline constexpr uintptr_t Text = 0xab8;
+         inline constexpr uintptr_t TextColor3 = 0xae8;
+         inline constexpr uintptr_t Visible = 0x345;
          inline constexpr uintptr_t ZIndex = 0x33c;
     }
 
@@ -231,7 +231,7 @@ namespace Offsets {
          inline constexpr uintptr_t RequiresNeck = 0x1d6;
          inline constexpr uintptr_t RigType = 0x1b8;
          inline constexpr uintptr_t SeatPart = 0xf0;
-         inline constexpr uintptr_t Sit = 0x1d6;
+         inline constexpr uintptr_t Sit = 0x1d7;
          inline constexpr uintptr_t TargetPoint = 0x140;
          inline constexpr uintptr_t UseJumpPower = 0x1d9;
          inline constexpr uintptr_t WalkTimer = 0x0;
@@ -268,18 +268,18 @@ namespace Offsets {
 
     namespace Lighting {
          inline constexpr uintptr_t Ambient = 0xb8;
-         inline constexpr uintptr_t Brightness = 0x100;
+         inline constexpr uintptr_t Brightness = 0x104;
          inline constexpr uintptr_t ClockTime = 0xb0;
          inline constexpr uintptr_t ColorShift_Bottom = 0xc4;
          inline constexpr uintptr_t ColorShift_Top = 0xd0;
          inline constexpr uintptr_t EnvironmentDiffuseScale = 0x104;
          inline constexpr uintptr_t EnvironmentSpecularScale = 0x108;
-         inline constexpr uintptr_t ExposureCompensation = 0x10c;
+         inline constexpr uintptr_t ExposureCompensation = 0x110;
          inline constexpr uintptr_t FogColor = 0xdc;
          inline constexpr uintptr_t FogEnd = 0x114;
          inline constexpr uintptr_t FogStart = 0x118;
          inline constexpr uintptr_t GeographicLatitude = 0x11c;
-         inline constexpr uintptr_t GlobalShadows = 0x132;
+         inline constexpr uintptr_t GlobalShadows = 0x134;
          inline constexpr uintptr_t GradientBottom = 0x180;
          inline constexpr uintptr_t GradientTop = 0x140;
          inline constexpr uintptr_t LightColor = 0x14c;
@@ -336,14 +336,14 @@ namespace Offsets {
     }
 
     namespace Misc {
-         inline constexpr uintptr_t Adornee = 0xd8;
+         inline constexpr uintptr_t Adornee = 0x508;
          inline constexpr uintptr_t AnimationId = 0xa8;
          inline constexpr uintptr_t StringLength = 0x10;
          inline constexpr uintptr_t Value = 0xa0;
     }
 
     namespace Model {
-         inline constexpr uintptr_t PrimaryPart = 0x248;
+         inline constexpr uintptr_t PrimaryPart = 0x258;
          inline constexpr uintptr_t Scale = 0x134;
     }
 
@@ -388,12 +388,12 @@ namespace Offsets {
          inline constexpr uintptr_t LocaleId = 0x0;
          inline constexpr uintptr_t MaxZoomDistance = 0x390;
          inline constexpr uintptr_t MinZoomDistance = 0x394;
-         inline constexpr uintptr_t ModelInstance = 0x2c0;
+         inline constexpr uintptr_t ModelInstance = 0x2d0;
          inline constexpr uintptr_t Mouse = 0x1330;
          inline constexpr uintptr_t NameDisplayDistance = 0x3d0;
          inline constexpr uintptr_t Team = 0x300;
          inline constexpr uintptr_t TeamColor = 0x3d8;
-         inline constexpr uintptr_t UserId = 0xb8;
+         inline constexpr uintptr_t UserId = 0x348;
     }
 
     namespace PlayerConfigurer {
@@ -478,7 +478,7 @@ namespace Offsets {
          inline constexpr uintptr_t SkyboxRt = 0x1a0;
          inline constexpr uintptr_t SkyboxUp = 0x1d0;
          inline constexpr uintptr_t StarCount = 0x230;
-         inline constexpr uintptr_t SunAngularSize = 0x224;
+         inline constexpr uintptr_t SunAngularSize = 0x234;
          inline constexpr uintptr_t SunTextureId = 0x200;
     }
 
@@ -584,7 +584,7 @@ namespace Offsets {
     namespace VisualEngine {
          inline constexpr uintptr_t Dimensions = 0xb10;
          inline constexpr uintptr_t FakeDataModel = 0xaf0;
-         inline constexpr uintptr_t Pointer = 0x8a07518;
+         inline constexpr uintptr_t Pointer = 0x8d17838;
          inline constexpr uintptr_t RenderView = 0xc50;
          inline constexpr uintptr_t ViewMatrix = 0x1b0;
     }
@@ -600,7 +600,7 @@ namespace Offsets {
     }
 
     namespace Workspace {
-         inline constexpr uintptr_t CurrentCamera = 0x4a8;
+         inline constexpr uintptr_t CurrentCamera = 0x4b0;
          inline constexpr uintptr_t DistributedGameTime = 0x4c8;
          inline constexpr uintptr_t ReadOnlyGravity = 0x9f8;
          inline constexpr uintptr_t World = 0x408;
