@@ -1,5 +1,5 @@
 namespace Offsets {
-    inline std::string ClientVersion = "version-70bb79661b974de9";
+    inline std::string ClientVersion = "version-dd5930ab197f4590";
 
     namespace AirProperties {
          inline constexpr uintptr_t AirDensity = 0x18;
@@ -16,7 +16,7 @@ namespace Offsets {
     }
 
     namespace Animator {
-         inline constexpr uintptr_t ActiveAnimations = 0x920;
+         inline constexpr uintptr_t ActiveAnimations = 0x940;
     }
 
     namespace Atmosphere {
@@ -128,7 +128,7 @@ namespace Offsets {
          inline constexpr uintptr_t PlaceId = 0x1a8;
          inline constexpr uintptr_t PlaceVersion = 0x1c4;
          inline constexpr uintptr_t PrimitiveCount = 0x460;
-         inline constexpr uintptr_t ScriptContext = 0x440;
+         inline constexpr uintptr_t ScriptContext = 0x450;
          inline constexpr uintptr_t ServerIP = 0x5d0;
          inline constexpr uintptr_t ToRenderView1 = 0x1e0;
          inline constexpr uintptr_t ToRenderView2 = 0x8;
@@ -159,7 +159,7 @@ namespace Offsets {
     }
 
     namespace FakeDataModel {
-         inline constexpr uintptr_t Pointer = 0x9b1ef88;
+         inline constexpr uintptr_t Pointer = 0x9c92450;
          inline constexpr uintptr_t RealDataModel = 0x1f8;
     }
 
@@ -389,7 +389,7 @@ namespace Offsets {
          inline constexpr uintptr_t MaxZoomDistance = 0x3a0;
          inline constexpr uintptr_t MinZoomDistance = 0x3a4;
          inline constexpr uintptr_t ModelInstance = 0x2d0;
-         inline constexpr uintptr_t Mouse = 0x1360;
+         inline constexpr uintptr_t Mouse = 0x1390;
          inline constexpr uintptr_t NameDisplayDistance = 0x3e0;
          inline constexpr uintptr_t Team = 0x310;
          inline constexpr uintptr_t TeamColor = 0x3ec;
@@ -408,7 +408,7 @@ namespace Offsets {
     namespace Primitive {
          inline constexpr uintptr_t AssemblyAngularVelocity = 0xec;
          inline constexpr uintptr_t AssemblyLinearVelocity = 0xe0;
-         inline constexpr uintptr_t Flags = 0x1be;
+         inline constexpr uintptr_t Flags = 0x6db;
          inline constexpr uintptr_t Material = 0x256;
          inline constexpr uintptr_t Owner = 0x220;
          inline constexpr uintptr_t Position = 0xd4;
@@ -449,8 +449,8 @@ namespace Offsets {
     }
 
     namespace RunService {
-         inline constexpr uintptr_t HeartbeatFPS = 0xcc;
-         inline constexpr uintptr_t HeartbeatTask = 0x11fa0;
+         inline constexpr uintptr_t HeartbeatFPS = 0xf4;
+         inline constexpr uintptr_t HeartbeatTask = 0x2b0;
     }
 
     namespace Script {
@@ -507,7 +507,7 @@ namespace Offsets {
     }
 
     namespace StatsItem {
-         inline constexpr uintptr_t Value = 0x888;
+         inline constexpr uintptr_t Value = 0x34362;
     }
 
     namespace SunRaysEffect {
@@ -533,7 +533,7 @@ namespace Offsets {
          inline constexpr uintptr_t JobName = 0x18;
          inline constexpr uintptr_t JobStart = 0xc8;
          inline constexpr uintptr_t MaxFPS = 0xb0;
-         inline constexpr uintptr_t Pointer = 0x9aae938;
+         inline constexpr uintptr_t Pointer = 0x9c22af8;
     }
 
     namespace Team {
@@ -541,13 +541,13 @@ namespace Offsets {
     }
 
     namespace Terrain {
-         inline constexpr uintptr_t GrassLength = 0x1d8;
-         inline constexpr uintptr_t MaterialColors = 0x4a8;
-         inline constexpr uintptr_t WaterColor = 0x1c8;
-         inline constexpr uintptr_t WaterReflectance = 0x1e0;
-         inline constexpr uintptr_t WaterTransparency = 0x1e4;
-         inline constexpr uintptr_t WaterWaveSize = 0x1e8;
-         inline constexpr uintptr_t WaterWaveSpeed = 0x1ec;
+         inline constexpr uintptr_t GrassLength = 0x218;
+         inline constexpr uintptr_t MaterialColors = 0x4e8;
+         inline constexpr uintptr_t WaterColor = 0x208;
+         inline constexpr uintptr_t WaterReflectance = 0x220;
+         inline constexpr uintptr_t WaterTransparency = 0x224;
+         inline constexpr uintptr_t WaterWaveSize = 0x228;
+         inline constexpr uintptr_t WaterWaveSpeed = 0x22c;
     }
 
     namespace Textures {
@@ -560,7 +560,7 @@ namespace Offsets {
          inline constexpr uintptr_t Enabled = 0x4b1;
          inline constexpr uintptr_t Grip = 0x4a4;
          inline constexpr uintptr_t ManualActivationOnly = 0x4b2;
-         inline constexpr uintptr_t RequiresHandle = 0x195;
+         inline constexpr uintptr_t RequiresHandle = 0x4b3;
          inline constexpr uintptr_t TextureId = 0x358;
          inline constexpr uintptr_t Tooltip = 0x460;
     }
@@ -570,21 +570,21 @@ namespace Offsets {
     }
 
     namespace UserInputService {
-         inline constexpr uintptr_t WindowInputState = 0x288;
+         inline constexpr uintptr_t WindowInputState = 0x290;
     }
 
     namespace VehicleSeat {
-         inline constexpr uintptr_t MaxSpeed = 0x210;
-         inline constexpr uintptr_t SteerFloat = 0x214;
-         inline constexpr uintptr_t ThrottleFloat = 0x218;
-         inline constexpr uintptr_t Torque = 0x21c;
-         inline constexpr uintptr_t TurnSpeed = 0x220;
+         inline constexpr uintptr_t MaxSpeed = 0x208;
+         inline constexpr uintptr_t SteerFloat = 0x20c;
+         inline constexpr uintptr_t ThrottleFloat = 0x210;
+         inline constexpr uintptr_t Torque = 0x214;
+         inline constexpr uintptr_t TurnSpeed = 0x218;
     }
 
     namespace VisualEngine {
          inline constexpr uintptr_t Dimensions = 0xb10;
          inline constexpr uintptr_t FakeDataModel = 0xaf0;
-         inline constexpr uintptr_t Pointer = 0x8d17838;
+         inline constexpr uintptr_t Pointer = 0x8e878f8;
          inline constexpr uintptr_t RenderView = 0xc50;
          inline constexpr uintptr_t ViewMatrix = 0x1b0;
     }
@@ -600,10 +600,10 @@ namespace Offsets {
     }
 
     namespace Workspace {
-         inline constexpr uintptr_t CurrentCamera = 0x4b0;
-         inline constexpr uintptr_t DistributedGameTime = 0x4d0;
-         inline constexpr uintptr_t ReadOnlyGravity = 0xa00;
-         inline constexpr uintptr_t World = 0x410;
+         inline constexpr uintptr_t CurrentCamera = 0x4d0;
+         inline constexpr uintptr_t DistributedGameTime = 0x4f0;
+         inline constexpr uintptr_t ReadOnlyGravity = 0xa28;
+         inline constexpr uintptr_t World = 0x430;
     }
 
     namespace World {
