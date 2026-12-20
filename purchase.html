@@ -4,56 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>gurp - Purchase</title>
-  <meta name="theme-color" content="#97ce5d" />
+  <meta name="theme-color" content="#0e120e" />
   <link href="styles.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <meta property="og:title" content="gurp" />
   <meta property="og:description" content="gurp makes games better" />
   <meta property="og:site_name" content="gurp - Purchase" />
   <meta property="og:type" content="website" />
 </head>
-<body>
-  <header class="site-header">
-    <div class="container site-nav">
-      <a href="/" class="brand"><img src="logo.png" alt="gurp logo" class="brand-logo" /> gurp</a>
-      <nav class="nav-links">
-        <a href="https://status.gurp.cc/" class="live-status-chip status-ok" data-live-status>Checking status...</a>
-        <a href="/" class="nav-link">Home</a>
-        <a href="/features" class="nav-link">Features</a>
-        <a href="/tos" class="nav-link">TOS</a>
-        <a href="/access" class="btn btn-primary" data-account-btn>Login</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="section">
-    <div class="container auth-wrap">
-      <div class="card">
-        <h2>Pre-Purchase</h2>
-        <p class="section-intro">Enter your Discord username and accept the terms before checkout.</p>
-
-        <form id="purchaseForm" class="form-stack">
-          <div>
-            <label for="discordUsername">Discord Username</label>
-            <input id="discordUsername" name="discordUsername" type="text" placeholder="username or username#1234" required />
-          </div>
-          <label class="remember-row">
-            <input id="agreeTos" name="agreeTos" type="checkbox" />
-            I agree to the <a href="/tos">Terms of Service</a>.
-          </label>
-          <button class="btn btn-primary" type="submit">Continue to Payment</button>
-        </form>
-
-        <div id="purchaseStatus" class="status-text" role="status" aria-live="polite">Ready.</div>
+<body class="gate-page">
+  <main class="gate">
+    <a href="/" class="gate-logo" aria-label="gurp home"><img src="logo.png" alt="gurp" /></a>
+    <h1 class="gate-title">Buy gurp</h1>
+    <p class="gate-sub">£5, one-time. Your licence key is sent to you on Discord.</p>
+    <form id="purchaseForm" class="form-stack">
+      <div>
+        <label for="discordUsername">Discord username</label>
+        <input id="discordUsername" name="discordUsername" type="text" placeholder="username or username#1234" required />
       </div>
-    </div>
+      <label class="remember-row">
+        <input id="agreeTos" name="agreeTos" type="checkbox" />
+        <span>I agree to the <a href="/tos">Terms of Service</a> and have read the <a href="/privacy">Privacy Policy</a>. I want access to gurp straight away, and I understand that I lose my 14-day right to cancel once my licence key is delivered.</span>
+      </label>
+      <button class="action-button gate-submit" type="submit">
+        <span class="action-icon icon-left" data-icon="card" aria-hidden="true"></span>
+        <span class="action-label">Continue to payment</span>
+      </button>
+    </form>
+    <div id="purchaseStatus" class="status-text" role="status" aria-live="polite">Ready.</div>
+    <p class="gate-note">Secure checkout by Stripe.</p>
+    <a href="/" class="back-link">Back</a>
   </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p><span class="footer-brand"><img src="logo.png" alt="gurp logo" /> gurp</span>Secure checkout powered by Stripe.</p>
-    </div>
-  </footer>
 
   <script>
     const PAYMENT_API = "https://gurp-keyauth-gateway.lrd14.workers.dev/payments/create-checkout";
@@ -98,6 +79,9 @@
       }
     });
   </script>
+  <script src="topography.js" defer></script>
+  <script src="snow.js" defer></script>
+  <script src="fx.js" defer></script>
   <script src="prefetch.js" defer></script>
   <script src="live-status.js" defer></script>
 </body>

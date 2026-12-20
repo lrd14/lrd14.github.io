@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>gurp Catalog - Link Client</title>
-  <meta name="theme-color" content="#97ce5d" />
+  <meta name="theme-color" content="#0e120e" />
   <meta name="description" content="Authorize the gurp client to upload to the catalog." />
   <link rel="icon" href="https://gurp.cc/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="catalog.css" />
+  <link rel="stylesheet" href="sitebar.css" />
   <style>
     .link-card {
       max-width: 420px;
@@ -79,14 +80,20 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="https://gurp.cc/">
-      <img src="https://gurp.cc/logo.png" alt="gurp logo" />
-      <span>gurp catalog</span>
-    </a>
-    <nav class="top-links">
-      <a href="/">Browse Catalog</a>
-      <a href="https://gurp.cc/">Website</a>
+  <header class="sitebar">
+    <div class="sitebar-top">
+      <a class="sitebar-brand" href="https://gurp.cc/" data-local="/" aria-label="gurp home">
+        <img src="https://gurp.cc/logo.png" alt="" />
+        <span>gurp</span>
+      </a>
+      <span class="sitebar-section">Link client</span>
+      <a class="sitebar-login" href="https://gurp.cc/access" data-local="/access" data-account="https://gurp.cc/download">Login</a>
+    </div>
+    <nav class="sitebar-tabs" aria-label="gurp sites">
+      <a href="https://gurp.cc/" data-local="/">Home</a>
+      <a href="https://catalog.gurp.cc/" data-local="/catalog/">Catalog</a>
+      <a href="https://docs.gurp.cc/" data-local="/docs/">Docs</a>
+      <a href="https://status.gurp.cc/" data-local="/status/">Status</a>
     </nav>
   </header>
 
@@ -168,7 +175,14 @@
         }
       }
 
-      const token = loadToken();
+      // Not logged in here yet? Pull the login saved on gurp.cc first (auth.js).
+      const start = async () => {
+      let token = loadToken();
+      if (!token && window.GurpCatalogAuth && window.GurpCatalogAuth.syncFromSite) {
+        setStatus("Checking your gurp.cc login...");
+        const synced = await window.GurpCatalogAuth.syncFromSite();
+        token = synced ? synced.token : null;
+      }
 
       if (!token) {
         // Not logged in — show login redirect
@@ -222,7 +236,12 @@
           authorizeBtn.disabled = false;
         }
       });
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+      else start();
     })();
   </script>
+  <script src="snow.js" defer></script>
+  <script src="sitebar.js" defer></script>
 </body>
 </html>

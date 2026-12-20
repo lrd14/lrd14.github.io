@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>gurp Catalog Admin</title>
-  <meta name="theme-color" content="#97ce5d" />
+  <meta name="theme-color" content="#0e120e" />
   <meta name="description" content="Admin controls for catalog moderation." />
   <meta property="og:title" content="gurp" />
   <meta property="og:description" content="gurp makes games better" />
@@ -13,20 +13,25 @@
   <link rel="icon" href="https://gurp.cc/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="catalog.css" />
+  <link rel="stylesheet" href="sitebar.css" />
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="https://gurp.cc/">
-      <img src="https://gurp.cc/logo.png" alt="gurp logo" />
-      <span>gurp catalog admin</span>
-    </a>
-    <nav class="top-links">
-      <a href="/">Catalog</a>
-      <a href="/upload.html">Upload</a>
-      <a href="https://gurp.cc/">Website</a>
-      <a href="https://discord.gg/gurpcc">Discord</a>
+<body data-topo="soft">
+  <header class="sitebar">
+    <div class="sitebar-top">
+      <a class="sitebar-brand" href="https://gurp.cc/" data-local="/" aria-label="gurp home">
+        <img src="https://gurp.cc/logo.png" alt="" />
+        <span>gurp</span>
+      </a>
+      <span class="sitebar-section">Admin</span>
+      <a class="sitebar-login" href="https://gurp.cc/access" data-local="/access" data-account="https://gurp.cc/download">Login</a>
+    </div>
+    <nav class="sitebar-tabs" aria-label="gurp sites">
+      <a href="https://gurp.cc/" data-local="/">Home</a>
+      <a href="https://catalog.gurp.cc/" data-local="/catalog/">Catalog</a>
+      <a href="https://docs.gurp.cc/" data-local="/docs/">Docs</a>
+      <a href="https://status.gurp.cc/" data-local="/status/">Status</a>
     </nav>
   </header>
 
@@ -85,7 +90,11 @@
     </article>
   </template>
 
+  <script src="topography.js" defer></script>
+  <script src="snow.js" defer></script>
+  <script src="fx.js" defer></script>
   <script src="auth.js" defer></script>
   <script src="admin.js" defer></script>
+  <script src="sitebar.js" defer></script>
 </body>
 </html>

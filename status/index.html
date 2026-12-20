@@ -4,26 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>gurp Status</title>
-  <meta name="theme-color" content="#97ce5d" />
+  <meta name="theme-color" content="#0e120e" />
+  <link rel="icon" href="https://gurp.cc/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <meta name="description" content="Live status for gurp systems, authentication, and download delivery." />
   <meta property="og:title" content="gurp" />
   <meta property="og:description" content="gurp makes games better" />
   <meta property="og:site_name" content="gurp Status" />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="status.css" />
+  <link rel="stylesheet" href="sitebar.css" />
 </head>
-<body>
-  <main class="container">
-    <header class="topbar">
-      <a class="brand" href="https://gurp.cc/">gurp</a>
-      <a class="back-link" href="https://gurp.cc/">Back to website</a>
-    </header>
+<body data-topo="soft">
+  <header class="sitebar">
+    <div class="sitebar-top">
+      <a class="sitebar-brand" href="https://gurp.cc/" data-local="/" aria-label="gurp home">
+        <img src="https://gurp.cc/logo.png" alt="" />
+        <span>gurp</span>
+      </a>
+      <span class="sitebar-section">Status</span>
+      <a class="sitebar-login" href="https://gurp.cc/access" data-local="/access" data-account="https://gurp.cc/download">Login</a>
+    </div>
+    <nav class="sitebar-tabs" aria-label="gurp sites">
+      <a href="https://gurp.cc/" data-local="/">Home</a>
+      <a href="https://catalog.gurp.cc/" data-local="/catalog/">Catalog</a>
+      <a href="https://docs.gurp.cc/" data-local="/docs/">Docs</a>
+      <a href="https://status.gurp.cc/" data-local="/status/" aria-current="page">Status</a>
+    </nav>
+  </header>
 
+  <main class="container">
     <header class="hero">
-      <p class="eyebrow">Live Status</p>
+      <span class="overall-pill" id="overallPill">Loading</span>
       <h1 id="overallTitle">Checking systems...</h1>
       <p id="overallText">Loading current status data.</p>
-      <span class="overall-pill" id="overallPill">Loading</span>
     </header>
 
     <section class="panel services-panel">
@@ -36,29 +50,32 @@
 
     <section class="panel incidents-panel">
       <div class="panel-head">
-        <h2>Incident History</h2>
+        <h2>Incidents</h2>
       </div>
       <ul class="incidents" id="incidents"></ul>
     </section>
 
     <section class="panel incidents-panel">
       <div class="panel-head">
-        <h2>Recent Status Changes</h2>
+        <h2>Recent changes</h2>
       </div>
       <ul class="incidents" id="history"></ul>
     </section>
 
     <footer class="footer">
-      <p>Support: <a href="https://discord.gg/gurpcc">Discord</a></p>
       <p class="refresh-meta">
-        Last updated: <span id="footerUpdatedAt">--</span>
-        <span class="separator">•</span>
-        Next refresh in: <span id="nextRefreshIn">60s</span>
+        Last updated <span id="footerUpdatedAt">--</span>
+        <span class="separator">·</span>
+        Next refresh in <span id="nextRefreshIn">60s</span>
       </p>
+      <p>Something wrong? Tell us in <a href="https://discord.gg/gurpcc">Discord</a>.</p>
     </footer>
   </main>
 
   <script src="../prefetch.js" defer></script>
+  <script src="topography.js" defer></script>
+  <script src="snow.js" defer></script>
   <script src="status.js" defer></script>
+  <script src="sitebar.js" defer></script>
 </body>
 </html>

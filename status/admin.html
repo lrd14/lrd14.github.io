@@ -4,19 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>gurp Status Admin</title>
-  <meta name="theme-color" content="#97ce5d" />
+  <meta name="theme-color" content="#0e120e" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <meta property="og:title" content="gurp" />
   <meta property="og:description" content="gurp makes games better" />
   <meta property="og:site_name" content="gurp Status Admin" />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="status.css" />
+  <link rel="stylesheet" href="sitebar.css" />
 </head>
 <body>
+  <header class="sitebar">
+    <div class="sitebar-top">
+      <a class="sitebar-brand" href="https://gurp.cc/" data-local="/" aria-label="gurp home">
+        <img src="https://gurp.cc/logo.png" alt="" />
+        <span>gurp</span>
+      </a>
+      <span class="sitebar-section">Status admin</span>
+      <a class="sitebar-login" href="https://gurp.cc/access" data-local="/access" data-account="https://gurp.cc/download">Login</a>
+    </div>
+    <nav class="sitebar-tabs" aria-label="gurp sites">
+      <a href="https://gurp.cc/" data-local="/">Home</a>
+      <a href="https://catalog.gurp.cc/" data-local="/catalog/">Catalog</a>
+      <a href="https://docs.gurp.cc/" data-local="/docs/">Docs</a>
+      <a href="https://status.gurp.cc/" data-local="/status/">Status</a>
+    </nav>
+  </header>
   <main class="container">
-    <header class="topbar">
-      <a class="brand" href="https://status.gurp.cc/">gurp status</a>
-      <a class="back-link" href="https://status.gurp.cc/">View status page</a>
-    </header>
 
     <header class="hero">
       <p class="eyebrow">Admin</p>
@@ -197,5 +211,7 @@
     });
   </script>
   <script src="../prefetch.js" defer></script>
+  <script src="snow.js" defer></script>
+  <script src="sitebar.js" defer></script>
 </body>
 </html>

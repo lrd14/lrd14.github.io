@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>gurp session bridge</title>
+</head>
+<body>
+  <script>
+    // Session bridge for gurp's own subdomains (catalog, docs).
+    // A page on one of the allowed origins loads this in a hidden iframe and
+    // asks for the login saved on gurp.cc, so people don't have to log in twice.
+    // It only ever answers the exact origins listed below, and only with the
+    // same session record that access.html already hands to the catalog.
+    (() => {
+      const SESSION_KEY = "gurp_access_session";
+      const ALLOWED_ORIGINS = [
+        "https://catalog.gurp.cc",
+        "https://docs.gurp.cc"
+      ];
+
+      function readSession() {
+        try {
+          // localStorage when "remember me" was ticked; sessionStorage covers a
+          // login made earlier in this same tab without it.
+          const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || "";
+          if (!raw) return "";
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.token) return "";
+          if (parsed.expiresAt && Number(parsed.expiresAt) > 0 && Number(parsed.expiresAt) < Date.now()) return "";
+          return raw;
+        } catch (error) {
+          return "";
+        }
+      }
+
+      window.addEventListener("message", (event) => {
+        if (!ALLOWED_ORIGINS.includes(event.origin)) return;
+        const data = event.data;
+        if (!data || data.type !== "gurp-sso-request") return;
+        if (!event.source) return;
+        event.source.postMessage(
+          { type: "gurp-sso-response", nonce: data.nonce, session: readSession() },
+          event.origin
+        );
+      });
+
+      // Tell the parent the bridge is listening.
+      if (window.parent && window.parent !== window) {
+        ALLOWED_ORIGINS.forEach((origin) => {
+          try { window.parent.postMessage({ type: "gurp-sso-ready" }, origin); } catch (error) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

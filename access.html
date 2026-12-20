@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>gurp - Download Access</title>
-  <meta name="theme-color" content="#97ce5d" />
+  <meta name="theme-color" content="#0e120e" />
   <link href="styles.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
   <meta property="og:title" content="gurp" />
   <meta property="og:description" content="gurp makes games better" />
@@ -15,83 +15,70 @@
   <meta property="og:type" content="website" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container site-nav">
-      <a href="/" class="brand"><img src="logo.png" alt="gurp logo" class="brand-logo" /> gurp</a>
-      <nav class="nav-links">
-        <a href="https://status.gurp.cc/" class="live-status-chip status-ok" data-live-status>Checking status...</a>
-        <a href="/" class="nav-link">Home</a>
-        <a href="/features" class="nav-link">Features</a>
-        <a href="/tos" class="nav-link">TOS</a>
-        <a href="/access" class="btn btn-primary" data-account-btn>Login</a>
-      </nav>
+<body class="gate-page">
+  <main class="gate">
+    <a href="/" class="gate-logo" aria-label="gurp home"><img src="logo.png" alt="gurp" /></a>
+    <h1 class="gate-title">Download access</h1>
+    <p class="gate-sub">Log in, or register with your licence key, to get the loader.</p>
+
+    <div class="auth-tabs gate-tabs" role="tablist">
+      <button type="button" class="btn btn-primary auth-tab" data-target="loginPanel">Login</button>
+      <button type="button" class="btn btn-secondary auth-tab" data-target="registerPanel">Register</button>
     </div>
-  </header>
 
-  <main class="section">
-    <div class="container auth-wrap">
-      <div class="card">
-        <h2>Download Access</h2>
-        <p class="section-intro">Login or register with your gurp account to continue to download.</p>
-
-        <div class="auth-tabs">
-          <button type="button" class="btn btn-secondary auth-tab" data-target="loginPanel">Login</button>
-          <button type="button" class="btn btn-secondary auth-tab" data-target="registerPanel">Register</button>
+    <section id="loginPanel" class="auth-panel active" aria-label="Login panel">
+      <form id="loginForm" class="form-stack">
+        <div>
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" name="username" type="text" autocomplete="username" required />
         </div>
+        <div>
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <label class="remember-row">
+          <input id="loginRemember" name="remember" type="checkbox" checked />
+          Keep me logged in
+        </label>
+        <div id="loginTurnstile"></div>
+        <button type="submit" class="action-button gate-submit">
+          <span class="action-icon icon-right" data-icon="download" aria-hidden="true"></span>
+          <span class="action-label">Log in</span>
+        </button>
+      </form>
+    </section>
 
-        <section id="loginPanel" class="auth-panel active" aria-label="Login panel">
-          <form id="loginForm" class="form-stack">
-            <div>
-              <label for="loginUsername">Username</label>
-              <input id="loginUsername" name="username" type="text" autocomplete="username" required />
-            </div>
-            <div>
-              <label for="loginPassword">Password</label>
-              <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
-            </div>
-            <label class="remember-row">
-              <input id="loginRemember" name="remember" type="checkbox" checked />
-              Keep me logged in
-            </label>
-            <div id="loginTurnstile"></div>
-            <button type="submit" class="btn btn-primary">Login and Download</button>
-          </form>
-        </section>
+    <section id="registerPanel" class="auth-panel" aria-label="Register panel">
+      <form id="registerForm" class="form-stack">
+        <div>
+          <label for="registerUsername">Username</label>
+          <input id="registerUsername" name="username" type="text" autocomplete="username" required />
+        </div>
+        <div>
+          <label for="registerPassword">Password</label>
+          <input id="registerPassword" name="password" type="password" autocomplete="new-password" required />
+        </div>
+        <div>
+          <label for="registerLicense">Licence key</label>
+          <input id="registerLicense" name="license" type="text" placeholder="Enter your purchase key" required />
+        </div>
+        <label class="remember-row">
+          <input id="registerRemember" name="remember" type="checkbox" checked />
+          Keep me logged in
+        </label>
+        <div id="registerTurnstile"></div>
+        <button type="submit" class="action-button gate-submit">
+          <span class="action-icon icon-left" data-icon="key" aria-hidden="true"></span>
+          <span class="action-label">Register</span>
+        </button>
+      </form>
+    </section>
 
-        <section id="registerPanel" class="auth-panel" aria-label="Register panel">
-          <form id="registerForm" class="form-stack">
-            <div>
-              <label for="registerUsername">Username</label>
-              <input id="registerUsername" name="username" type="text" autocomplete="username" required />
-            </div>
-            <div>
-              <label for="registerPassword">Password</label>
-              <input id="registerPassword" name="password" type="password" autocomplete="new-password" required />
-            </div>
-            <div>
-              <label for="registerLicense">License Key</label>
-              <input id="registerLicense" name="license" type="text" placeholder="Enter your purchase key" required />
-            </div>
-            <label class="remember-row">
-              <input id="registerRemember" name="remember" type="checkbox" checked />
-              Keep me logged in
-            </label>
-            <div id="registerTurnstile"></div>
-            <button type="submit" class="btn btn-primary">Register and Download</button>
-          </form>
-        </section>
+    <div id="status" class="status-text" role="status" aria-live="polite">Ready.</div>
 
-        <div id="status" class="status-text" role="status" aria-live="polite">Ready.</div>
-      </div>
-    </div>
+    <p class="gate-note">No key yet? <a href="/purchase">Buy gurp</a></p>
+    <a href="/" class="back-link">Back</a>
   </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p><span class="footer-brand"><img src="logo.png" alt="gurp logo" /> gurp</span>Download page</p>
-    </div>
-  </footer>
 
   <script>
     const AUTH_ENDPOINT = "https://gurp-keyauth-gateway.lrd14.workers.dev";
@@ -337,6 +324,9 @@
       tryAutoContinue();
     });
   </script>
+  <script src="topography.js" defer></script>
+  <script src="snow.js" defer></script>
+  <script src="fx.js" defer></script>
   <script src="prefetch.js" defer></script>
   <script src="live-status.js" defer></script>
 </body>

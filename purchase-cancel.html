@@ -4,22 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>gurp - Purchase Canceled</title>
-  <meta name="theme-color" content="#97ce5d" />
+  <meta name="theme-color" content="#0e120e" />
   <link href="styles.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
-<body>
-  <main class="section">
-    <div class="container auth-wrap">
-      <div class="card">
-        <h2>Checkout canceled</h2>
-        <p class="section-intro">No payment was taken. You can try again whenever you are ready.</p>
-        <div class="cta-row">
-          <a href="/purchase" class="btn btn-primary">Try Again</a>
-          <a href="/" class="btn btn-secondary">Back Home</a>
-        </div>
-      </div>
+<body class="gate-page">
+  <main class="gate">
+    <a href="/" class="gate-logo" aria-label="gurp home"><img src="logo.png" alt="gurp" /></a>
+    <h1 class="gate-title">Checkout cancelled</h1>
+    <p class="gate-sub">No payment was taken. You can try again whenever you are ready.</p>
+    <div class="gate-options">
+      <a href="/purchase" class="action-button">
+        <span class="action-icon icon-left" data-icon="refresh" aria-hidden="true"></span>
+        <span class="action-label">Try again</span>
+      </a>
     </div>
+    <a href="/" class="back-link">Back</a>
   </main>
+  <script src="topography.js" defer></script>
+  <script src="snow.js" defer></script>
+  <script src="fx.js" defer></script>
   <script src="prefetch.js" defer></script>
 </body>
 </html>

@@ -4,53 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>gurp - Game Enhancement Service</title>
-  <meta name="theme-color" content="#97ce5d" />
+  <meta name="description" content="gurp is a one-time payment game enhancement with instant access and automatic updates." />
+  <meta name="theme-color" content="#0e120e" />
   <link href="styles.css" rel="stylesheet" />
-  <style>
-    .purchase-card .price-cycle-window {
-      display: block;
-      overflow: hidden;
-    }
-
-    .purchase-card .price-cycle-track {
-      display: block;
-      will-change: transform;
-    }
-
-    .purchase-card .price-cycle-item {
-      display: block;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-
-    .hero h1 .game-cycle {
-      display: inline-block;
-      vertical-align: top;
-      color: var(--primary);
-      height: 1.12em;
-      line-height: 1.12em;
-    }
-
-    .hero h1 .price-cycle-window {
-      display: block;
-      overflow: hidden;
-      height: 100%;
-    }
-
-    .hero h1 .price-cycle-track {
-      display: block;
-      will-change: transform;
-    }
-
-    .hero h1 .price-cycle-item {
-      display: block;
-      height: 1.12em;
-      line-height: 1.12em;
-      white-space: nowrap;
-      color: var(--primary);
-    }
-  </style>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
   <meta property="og:title" content="gurp" />
   <meta property="og:description" content="gurp makes games better" />
@@ -59,134 +16,58 @@
   <meta property="og:image" content="https://www.gurp.cc/logo.png" />
   <meta property="og:type" content="website" />
 </head>
-<body>
-  <header class="site-header">
-    <div class="container site-nav">
-      <a href="/" class="brand"><img src="logo.png" alt="gurp logo" class="brand-logo" /> gurp</a>
-      <nav class="nav-links">
-        <a href="https://status.gurp.cc/" class="live-status-chip status-ok" data-live-status>Checking status...</a>
-        <a href="/" class="nav-link active">Home</a>
-        <a href="/features" class="nav-link">Features</a>
-        <a href="/tos" class="nav-link">TOS</a>
-        <a href="/access" class="btn btn-primary" data-account-btn>Login</a>
-      </nav>
+<body class="home-page">
+  <div class="home-corner">
+    <a href="https://status.gurp.cc/" class="live-status-chip status-ok" data-live-status>Checking status...</a>
+    <a href="/access" class="corner-account" data-account-btn>Login</a>
+  </div>
+
+  <main class="home">
+    <h1 class="wordmark"><img src="logo.png" alt="gurp" class="wordmark-logo" /></h1>
+    <p class="tagline">
+      Makes
+      <span class="game-cycle" data-game-cycle aria-live="polite" aria-label="Roblox">
+        <span class="price-cycle-window">
+          <span class="price-cycle-track">
+            <span class="price-cycle-item">Roblox</span>
+          </span>
+        </span>
+      </span>
+      better. One payment of £5, instant access.
+    </p>
+
+    <div class="action-row">
+      <a href="/purchase" class="action-button" style="--i:0">
+        <span class="action-icon icon-left icon-bag" data-icon="bag" aria-hidden="true"></span>
+        <span class="action-label">Buy</span>
+      </a>
+      <a href="/access" class="action-button" style="--i:1">
+        <span class="action-icon icon-right icon-download" data-icon="download" aria-hidden="true"></span>
+        <span class="action-label">Download</span>
+      </a>
     </div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1>
-            gurp makes
-            <span class="game-cycle" data-game-cycle aria-live="polite" aria-label="Roblox">
-              <span class="price-cycle-window">
-                <span class="price-cycle-track">
-                  <span class="price-cycle-item">Roblox</span>
-                </span>
-              </span>
-            </span>
-            better.
-          </h1>
-          <p>
-            gurp is a one time payment game enhancement that has instant access, automatic updates and 24/7 support.
-          </p>
-          <div class="cta-row">
-            <a href="/access" class="btn btn-primary btn-download">Download</a>
-            <a href="https://discord.gg/gurpcc" class="btn btn-secondary">Join Discord</a>
-          </div>
-          <div class="hero-points">
-            <div class="hero-point hero-point-secure">
-              <span class="hero-point-icon" aria-hidden="true"></span>
-              <strong>Undetected</strong>
-              <span>Secure and safe</span>
-            </div>
-            <div class="hero-point hero-point-instant">
-              <span class="hero-point-icon" aria-hidden="true"></span>
-              <strong>Instant</strong>
-              <span>Fast delivery</span>
-            </div>
-            <div class="hero-point hero-point-support">
-              <span class="hero-point-icon" aria-hidden="true"></span>
-              <strong>24/7</strong>
-              <span>Support team</span>
-            </div>
-          </div>
-        </div>
-        <aside class="hero-card purchase-card">
-          <h3>gurp</h3>
-          <p class="purchase-price">
-            <span class="price-cycle" data-price-cycle aria-live="polite" aria-label="Price: £5">
-              <span class="price-cycle-window">
-                <span class="price-cycle-track">
-                  <span class="price-cycle-item">£5</span>
-                </span>
-              </span>
-            </span>
-          </p>
-          <ul class="purchase-list">
-            <li>One time payment for lifetime access</li>
-            <li>Automatic updates included</li>
-            <li>24/7 Discord support</li>
-          </ul>
-          <a href="/purchase" class="btn btn-primary purchase-btn">Buy Now</a>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2>Showcase</h2>
-        <p class="section-intro">Quick preview of the current gurp workflow and interface.</p>
-        <div class="video-wrap">
-          <!--<iframe src="https://www.youtube-nocookie.com/embed/V3uWe_lyOyY?rel=0&modestbranding=1" title="gurp Showcase" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"></iframe>-->
-          <div class="video-wrapper">
-              <video
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  controls
-              >
-                  <source src="My_Movie.mp4" type="video/mp4">
-              </video>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2>Why Players Choose gurp</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Simple Download Flow</h3>
-            <p>Login once, then download the latest build from the page.</p>
-          </article>
-          <article class="card">
-            <h3>For windows users</h3>
-            <p>Designed to work for Windows 10 and 11 and built to work well even at 4K resolutions.</p>
-          </article>
-          <article class="card">
-            <h3>Automatic Updates</h3>
-            <p>You will get automatic updates to the latest version of gurp so you always have the best experience.</p>
-          </article>
-        </div>
-        <div class="cta-row">
-          <a href="/features" class="btn btn-primary">View Features</a>
-        </div>
-      </div>
-    </section>
+    <nav class="socials" aria-label="Community and docs" style="--i:2">
+      <a class="social-link" href="https://discord.gg/gurpcc" data-label="Discord" data-brand="discord"><span class="social-icon icon-discord" aria-hidden="true"></span><span class="sr-only">Discord</span></a>
+      <a class="social-link" href="https://docs.gurp.cc/" data-label="Docs"><span class="social-icon icon-book" aria-hidden="true"></span><span class="sr-only">Docs</span></a>
+      <a class="social-link" href="https://catalog.gurp.cc/" data-label="Catalog"><span class="social-icon icon-grid" aria-hidden="true"></span><span class="sr-only">Catalog</span></a>
+      <a class="social-link" href="https://status.gurp.cc/" data-label="Status"><span class="social-icon icon-activity" aria-hidden="true"></span><span class="sr-only">Status</span></a>
+    </nav>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p><span class="footer-brand"><img src="logo.png" alt="gurp logo" /> gurp</span>"if you cant beat them, join them" • <a href="https://discord.gg/gurpcc">Community Discord</a> • <a href="https://status.gurp.cc/">Status</a> • <a href="/tos">Terms of Service</a></p>
-    </div>
+  <footer class="home-footer" style="--i:3">
+    <nav aria-label="Policies">
+      <a href="/tos">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="https://discord.gg/gurpcc">Support</a>
+    </nav>
   </footer>
+
+  <script src="topography.js" defer></script>
+  <script src="snow.js" defer></script>
+  <script src="fx.js" defer></script>
   <script src="prefetch.js" defer></script>
   <script src="live-status.js" defer></script>
-  <script src="price-cycle.js" defer></script>
   <script src="game-cycle.js" defer></script>
 </body>
 </html>

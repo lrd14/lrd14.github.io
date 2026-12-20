@@ -1,0 +1,137 @@
+/* Shared top bar for docs.gurp.cc, status.gurp.cc and catalog.gurp.cc.
+   The same file is copied into docs/, status/ and catalog/ (each folder is
+   deployed as its own site), so change all three copies together. */
+
+:root { --sitebar-h: 101px; }
+
+/* keep #anchor targets clear of the sticky bar */
+html { scroll-padding-top: calc(var(--sitebar-h) + 16px); }
+
+.sitebar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgb(14 18 14 / 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+
+.sitebar-top,
+.sitebar-tabs {
+  border-bottom: 1px solid #222a20;
+}
+
+.sitebar-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 56px;
+  padding: 0 28px;
+}
+
+.sitebar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #e3f0df;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.sitebar-brand img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  border-radius: 6px;
+  transition: transform 300ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.sitebar-brand:hover img { transform: rotate(-6deg); }
+
+.sitebar-section {
+  position: relative;
+  padding-left: 18px;
+  color: #b4c6af;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  /* "gurp" is mostly lower-case letters, so its visual middle sits a little
+     below the box middle; drop the label to line up with it by eye */
+  translate: 0 2px;
+}
+
+/* divider between "gurp" and the page name */
+.sitebar-section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 20px;
+  background: #364034;
+  translate: 0 calc(-50% - 2px);
+}
+
+.sitebar-login {
+  margin-left: auto;
+  padding: 6px 10px;
+  border-radius: 7px;
+  color: #8b9d86;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.sitebar-login:hover { color: #e3f0df; background: rgb(151 206 93 / 0.07); }
+
+.sitebar-login.is-signed-in::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #97ce5d;
+  vertical-align: 2px;
+}
+
+.sitebar-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sitebar-tabs::-webkit-scrollbar { display: none; }
+
+.sitebar-tabs a {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 7px;
+  color: #7f9179;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.sitebar-tabs a:hover { color: #d4e6cf; background: rgb(151 206 93 / 0.06); }
+
+.sitebar-tabs a[aria-current="page"] {
+  color: #eef7eb;
+  background: #222a20;
+}
+
+@media (max-width: 640px) {
+  .sitebar-top { padding: 0 18px; gap: 12px; }
+  .sitebar-section { padding-left: 12px; }
+  .sitebar-tabs { justify-content: flex-start; }
+}

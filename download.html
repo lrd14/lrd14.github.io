@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>gurp - Download</title>
-  <meta name="theme-color" content="#97ce5d" />
+  <meta name="theme-color" content="#0e120e" />
   <link href="styles.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
   <meta property="og:title" content="gurp" />
@@ -15,72 +15,46 @@
   <meta property="og:site_name" content="gurp - Download Dashboard" />
   <meta property="og:type" content="website" />
 </head>
-<body>
-  <header class="site-header">
-    <div class="container site-nav">
-      <a href="/" class="brand"><img src="logo.png" alt="gurp logo" class="brand-logo" /> gurp</a>
-      <nav class="nav-links">
-        <a href="https://status.gurp.cc/" class="live-status-chip status-ok" data-live-status>Checking status...</a>
-        <a href="/" class="nav-link">Home</a>
-        <a href="/features" class="nav-link">Features</a>
-        <a href="/tos" class="nav-link">TOS</a>
-        <a href="/access" class="btn btn-primary" data-account-btn>Login</a>
-      </nav>
+<body class="gate-page">
+  <main class="gate gate-wide">
+    <a href="/" class="gate-logo" aria-label="gurp home"><img src="logo.png" alt="gurp" /></a>
+    <h1 class="gate-title">Download</h1>
+    <p id="sessionBadge" class="pill">Session: Checking...</p>
+    <div id="accessStatus" class="status-text">Checking login session...</div>
+
+    <div class="gate-options">
+      <a href="/access" class="action-button gate-download" id="downloadBtn">Login Required</a>
+      <a href="https://catalog.gurp.cc/" class="action-button">
+        <span class="action-icon icon-left" data-icon="bag" aria-hidden="true"></span>
+        <span class="action-label">Catalog</span>
+      </a>
+      <a href="https://docs.gurp.cc/" class="action-button">
+        <span class="action-icon icon-right" data-icon="link" aria-hidden="true"></span>
+        <span class="action-label">Docs</span>
+      </a>
     </div>
-  </header>
+    <p class="gate-note">Your download link comes from your active session and expires shortly. Problems? Ask in <a href="https://discord.gg/gurpcc">Discord</a>.</p>
 
-  <main class="section">
-    <div class="container">
-      <h2>Download Dashboard</h2>
-      <p class="section-intro">Manage your current build download and jump to docs/catalog from one place.</p>
-
-      <div class="download-dashboard-grid">
-        <div class="card download-main-card">
-          <h3>Current Build</h3>
-          <p>Version: Stable channel</p>
-          <p id="sessionBadge" class="pill">Session: Checking...</p>
-          <div id="accessStatus" class="status-text">Checking login session...</div>
-          <p class="help-text">Your download link is generated from your active session and expires shortly.</p>
-          <div class="cta-row">
-            <a href="/access" class="btn btn-primary" id="downloadBtn">Login Required</a>
-            <a href="https://discord.gg/gurpcc" class="btn btn-secondary">Need Support?</a>
-          </div>
+    <section id="redeemSection" class="gate-redeem" hidden>
+      <h2>Redeem a licence key</h2>
+      <p class="help-text">Already have an account? Add another purchase key to it.</p>
+      <form id="redeemForm" class="form-stack">
+        <div>
+          <label for="redeemLicense">Licence key</label>
+          <input id="redeemLicense" name="license" type="text" placeholder="Enter your purchase key" required />
         </div>
+        <div id="redeemTurnstile"></div>
+        <button type="submit" class="action-button gate-submit" id="redeemBtn">
+          <span class="action-icon icon-left" data-icon="key" aria-hidden="true"></span>
+          <span class="action-label">Redeem key</span>
+        </button>
+      </form>
+      <div id="redeemStatus" class="status-text" role="status" aria-live="polite" hidden></div>
+    </section>
 
-        <div class="card download-side-card">
-          <h3>Quick Access</h3>
-          <p class="help-text">Need files, scripts, or docs? Jump directly below.</p>
-          <div class="dashboard-links">
-            <a href="https://catalog.gurp.cc/" class="btn btn-secondary">Open Catalog</a>
-            <a href="https://docs.gurp.cc/" class="btn btn-secondary">Open Docs</a>
-            <a href="https://status.gurp.cc/" class="btn btn-secondary">View Status</a>
-          </div>
-        </div>
-
-        <div id="redeemSection" class="card download-redeem-card" hidden>
-          <h3>Redeem License Key</h3>
-          <p class="help-text">Already have an account? Add another purchase key to extend your subscription.</p>
-          <form id="redeemForm" class="redeem-form">
-            <div>
-              <label for="redeemLicense">License Key</label>
-              <input id="redeemLicense" name="license" type="text" placeholder="Enter your purchase key" required />
-            </div>
-            <div id="redeemTurnstile"></div>
-            <div class="cta-row">
-              <button type="submit" class="btn btn-primary" id="redeemBtn">Redeem Key</button>
-            </div>
-          </form>
-          <div id="redeemStatus" class="status-text" role="status" aria-live="polite" hidden></div>
-        </div>
-      </div>
-    </div>
+    <a href="/" class="back-link">Back</a>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p><span class="footer-brand"><img src="logo.png" alt="gurp logo" /> gurp</span>Always download from official links only.</p>
-    </div>
-  </footer>
   <script>
     const AUTH_ENDPOINT = "https://gurp-keyauth-gateway.lrd14.workers.dev";
     const TURNSTILE_SITE_KEY = "0x4AAAAAADIfjLRkCogM7-dm";
@@ -260,6 +234,9 @@
 
     initAccess();
   </script>
+  <script src="topography.js" defer></script>
+  <script src="snow.js" defer></script>
+  <script src="fx.js" defer></script>
   <script src="prefetch.js" defer></script>
   <script src="live-status.js" defer></script>
 </body>
