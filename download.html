@@ -23,7 +23,12 @@
     <div id="accessStatus" class="status-text">Checking login session...</div>
 
     <div class="gate-options">
-      <a href="/access" class="action-button gate-download" id="downloadBtn">Login Required</a>
+      <!-- The page script rewrites #downloadBtn's text, so its icons sit beside it in this wrapper. -->
+      <span class="gate-download-wrap">
+        <a href="/access" class="action-button gate-download" id="downloadBtn">Login Required</a>
+        <span class="action-icon icon-right gate-download-icon when-locked" data-icon="user" aria-hidden="true"></span>
+        <span class="action-icon icon-right gate-download-icon when-ready" data-icon="download" aria-hidden="true"></span>
+      </span>
       <a href="https://catalog.gurp.cc/" class="action-button">
         <span class="action-icon icon-left" data-icon="bag" aria-hidden="true"></span>
         <span class="action-label">Catalog</span>

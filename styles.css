@@ -1703,6 +1703,36 @@ body > :not(.site-topography):not(.site-snow) {
 
 .gate-download { color: #e3f0df; }
 
+/* Session line and status message: shown only when something is wrong.
+   The page script still fills them in; they just stay out of sight while all is well. */
+.gate #sessionBadge { display: none; }
+.gate #accessStatus { display: none; }
+.gate #accessStatus.error { display: block; }
+
+/* Download button icon: sits in a wrapper because the script replaces the button's text */
+.gate-download-wrap {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.gate-download-wrap .gate-download-icon { z-index: 2; pointer-events: none; }
+.gate-download-icon.when-ready { display: none; }
+.gate:has(#accessStatus.success) .gate-download-icon.when-locked { display: none; }
+.gate:has(#accessStatus.success) .gate-download-icon.when-ready { display: grid; }
+
+@media (hover: hover) {
+  .gate-download-wrap:hover .action-icon.has-svg { color: #d4e6cf; }
+  .gate-download-wrap:hover .ico-base { opacity: 0.36; }
+  .gate-download-wrap:hover .ico-glint { animation: glint 900ms var(--ease) 60ms both; }
+  .gate-download-wrap:hover .ico-user { translate: 0 -2px; }
+  .gate-download-wrap:hover .dl-arrow { animation: dl-drop 700ms var(--ease); }
+}
+
+.gate-download-wrap:has(:focus-visible) .ico-glint { animation: glint 900ms var(--ease) 60ms both; }
+.gate-download-wrap:has(:active) .dl-arrow { translate: 0 4px; }
+
 .gate .pill { margin: 10px 0 0; }
 
 .gate-note {
