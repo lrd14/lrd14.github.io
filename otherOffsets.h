@@ -27,7 +27,7 @@ namespace Offsets {
     }
 
     namespace AttributesMap {
-         inline constexpr uintptr_t Attributes = 0x18;
+         inline constexpr uintptr_t Attributes = 0x28;
          inline constexpr uintptr_t Length = 0x0;
     }
 
