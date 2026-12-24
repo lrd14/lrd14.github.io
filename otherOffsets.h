@@ -6,9 +6,9 @@
 /*                       https://gurp.cc
 /* -------------------------------------------------------------
 /*  Dumped With     : gurpDumper
-/*  Roblox Version  : version-c1f9d027352b4852
+/*  Roblox Version  : version-52ce6b53b208434f
 /*  Dumper Version  : 1.3.0
-/*  Dumped At       : 00:51 19/12/2026 (GMT)
+/*  Dumped At       : 23:21 24/12/2026 (GMT)
 /*  Total Offsets   : 41
 /* -------------------------------------------------------------
 /*  Join the discord!
@@ -17,7 +17,7 @@
 */
 
 namespace Offsets {
-    inline std::string ClientVersion = "version-c1f9d027352b4852";
+    inline std::string ClientVersion = "version-52ce6b53b208434f";
 
     namespace Attribute {
          inline constexpr uintptr_t TypeIdRva = 0x867113C;
@@ -27,7 +27,7 @@ namespace Offsets {
     }
 
     namespace AttributesMap {
-         inline constexpr uintptr_t Attributes = 0x28;
+         inline constexpr uintptr_t Attributes = 0x18;
          inline constexpr uintptr_t Length = 0x0;
     }
 
@@ -37,7 +37,7 @@ namespace Offsets {
     }
 
     namespace FastClusterEntity {
-         inline constexpr uintptr_t VTableRva = 0x76184C0;
+         inline constexpr uintptr_t VTableRva = 0x76184D0;
          inline constexpr uintptr_t RenderQueueId = 0x10;
          inline constexpr uintptr_t TechniqueArrayPtr = 0x70;
          inline constexpr uintptr_t ClusterNode = 0x8;
