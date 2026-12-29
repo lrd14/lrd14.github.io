@@ -1,5 +1,5 @@
 namespace Offsets {
-    inline std::string ClientVersion = "version-52ce6b53b208434f";
+    inline std::string ClientVersion = "version-dad5a61e875c45b3";
 
     namespace AirProperties {
          inline constexpr uintptr_t AirDensity = 0x18;
@@ -9,7 +9,7 @@ namespace Offsets {
     namespace AnimationTrack {
          inline constexpr uintptr_t Animation = 0xa0;
          inline constexpr uintptr_t Animator = 0xf8;
-         inline constexpr uintptr_t IsPlaying = 0xa68;
+         inline constexpr uintptr_t IsPlaying = 0xcc;
          inline constexpr uintptr_t Looped = 0xcd;
          inline constexpr uintptr_t Speed = 0xbc;
          inline constexpr uintptr_t TimePosition = 0xc0;
@@ -30,6 +30,18 @@ namespace Offsets {
 
     namespace Attachment {
          inline constexpr uintptr_t Position = 0xac;
+    }
+
+    namespace Attribute {
+         inline constexpr uintptr_t Key = 0x0;
+         inline constexpr uintptr_t Size = 0x58;
+         // TypeIdRva: NOT FOUND - the game has no known value to match it against
+         inline constexpr uintptr_t Value = 0x18;
+    }
+
+    namespace AttributesMap {
+         inline constexpr uintptr_t Attributes = 0x8;
+         inline constexpr uintptr_t Length = 0x10;
     }
 
     namespace BasePart {
@@ -159,8 +171,17 @@ namespace Offsets {
     }
 
     namespace FakeDataModel {
-         inline constexpr uintptr_t Pointer = 0x940d350;
+         inline constexpr uintptr_t Pointer = 0x93ecdf0;
          inline constexpr uintptr_t RealDataModel = 0x1f8;
+    }
+
+    namespace FastClusterEntity {
+         inline constexpr uintptr_t BoundsMax = 0x2c;
+         inline constexpr uintptr_t BoundsMin = 0x20;
+         inline constexpr uintptr_t ClusterNode = 0x8;
+         inline constexpr uintptr_t RenderQueueId = 0x10;
+         inline constexpr uintptr_t TechniqueArrayPtr = 0x70;
+         inline constexpr uintptr_t VTableRva = 0x761a5b0;
     }
 
     namespace FileMeshData {
@@ -173,23 +194,23 @@ namespace Offsets {
     }
 
     namespace GuiBase2D {
-         inline constexpr uintptr_t AbsolutePosition = 0x0;
+         inline constexpr uintptr_t AbsolutePosition = 0xf4;
          inline constexpr uintptr_t AbsoluteRotation = 0xd0;
-         inline constexpr uintptr_t AbsoluteSize = 0x0;
+         inline constexpr uintptr_t AbsoluteSize = 0xfc;
     }
 
     namespace GuiObject {
          inline constexpr uintptr_t BackgroundColor3 = 0x2d8;
          inline constexpr uintptr_t BackgroundTransparency = 0x2fc;
          inline constexpr uintptr_t BorderColor3 = 0x2e4;
-         inline constexpr uintptr_t Image = 0x740;
+         inline constexpr uintptr_t Image = 0x670;
          inline constexpr uintptr_t LayoutOrder = 0x314;
          inline constexpr uintptr_t Position = 0x2a8;
-         inline constexpr uintptr_t RichText = 0xb25;
+         inline constexpr uintptr_t RichText = 0x7d0;
          inline constexpr uintptr_t Rotation = 0x32c;
-         inline constexpr uintptr_t ScreenGui_Enabled = 0x0;
+         inline constexpr uintptr_t ScreenGui_Enabled = 0x260;
          inline constexpr uintptr_t Size = 0x2c8;
-         inline constexpr uintptr_t Text = 0xab8;
+         inline constexpr uintptr_t Text = 0xa38;
          inline constexpr uintptr_t TextColor3 = 0xae8;
          inline constexpr uintptr_t Visible = 0x345;
          inline constexpr uintptr_t ZIndex = 0x33c;
@@ -234,17 +255,20 @@ namespace Offsets {
          inline constexpr uintptr_t Sit = 0x1d7;
          inline constexpr uintptr_t TargetPoint = 0x140;
          inline constexpr uintptr_t UseJumpPower = 0x1d9;
-         inline constexpr uintptr_t WalkTimer = 0x0;
+         inline constexpr uintptr_t WalkTimer = 0x3e8;
          inline constexpr uintptr_t Walkspeed = 0x1c8;
          inline constexpr uintptr_t WalkspeedCheck = 0x39c;
     }
 
     namespace Instance {
+         inline constexpr uintptr_t AttributeMap = 0x38;
+         inline constexpr uintptr_t AttributeToValue = 0x18;
          inline constexpr uintptr_t ChildrenEnd = 0x8;
          inline constexpr uintptr_t ChildrenStart = 0x70;
          inline constexpr uintptr_t ClassBase = 0x1b8;
          inline constexpr uintptr_t ClassDescriptor = 0x18;
          inline constexpr uintptr_t ClassName = 0x8;
+         inline constexpr uintptr_t ComponentMap = 0x38;
          inline constexpr uintptr_t Name = 0x0;
          inline constexpr uintptr_t NameContainer = 0x68;
          inline constexpr uintptr_t Parent = 0x60;
@@ -292,7 +316,7 @@ namespace Offsets {
     }
 
     namespace LocalScript {
-         inline constexpr uintptr_t ByteCode = 0x0;
+         inline constexpr uintptr_t ByteCode = 0x178;
          inline constexpr uintptr_t GUID = 0xb8;
          inline constexpr uintptr_t Hash = 0x188;
     }
@@ -321,6 +345,17 @@ namespace Offsets {
          inline constexpr uintptr_t WoodPlanks = 0x15;
     }
 
+    namespace MaterialLayer {
+         inline constexpr uintptr_t ColorData = 0x24;
+         inline constexpr uintptr_t FillModeByte = 0x11;
+         inline constexpr uintptr_t Flags2 = 0x20;
+         inline constexpr uintptr_t MatFlags = 0x18;
+         inline constexpr uintptr_t Param = 0x1c;
+         inline constexpr uintptr_t ShaderProgram = 0x28;
+         inline constexpr uintptr_t ShaderProgramBlock = 0x30;
+         inline constexpr uintptr_t Stride = 0x88;
+    }
+
     namespace MemEnforcedLRUCache {
          inline constexpr uintptr_t Head = 0x8;
     }
@@ -336,7 +371,7 @@ namespace Offsets {
     }
 
     namespace Misc {
-         inline constexpr uintptr_t Adornee = 0x508;
+         inline constexpr uintptr_t Adornee = 0xd8;
          inline constexpr uintptr_t AnimationId = 0xa8;
          inline constexpr uintptr_t StringLength = 0x10;
          inline constexpr uintptr_t Value = 0xa0;
@@ -348,17 +383,17 @@ namespace Offsets {
     }
 
     namespace ModuleScript {
-         inline constexpr uintptr_t ByteCode = 0x0;
+         inline constexpr uintptr_t ByteCode = 0x120;
          inline constexpr uintptr_t GUID = 0xb8;
-         inline constexpr uintptr_t Hash = 0x0;
-         inline constexpr uintptr_t IsCoreScript = 0x0;
+         // Hash: NOT FOUND - ModuleScripts don't store a hash in this version, only scripts do
+         // IsCoreScript: NOT FOUND - only a general 'belongs to CoreGui' flag exists, nothing specific to modules
     }
 
     namespace MouseService {
          inline constexpr uintptr_t InputObject = 0xe8;
-         inline constexpr uintptr_t InputObject2 = 0xf8;
+         inline constexpr uintptr_t InputObject2 = 0xd8;
          inline constexpr uintptr_t MousePosition = 0xbc;
-         inline constexpr uintptr_t SensitivityPointer = 0x0;
+         // SensitivityPointer: NOT FOUND - the game has no known value to match it against
     }
 
     namespace ParticleEmitter {
@@ -382,10 +417,11 @@ namespace Offsets {
     namespace Player {
          inline constexpr uintptr_t AccountAge = 0x394;
          inline constexpr uintptr_t CameraMode = 0x3a8;
+         inline constexpr uintptr_t Country = 0x100;
          inline constexpr uintptr_t DisplayName = 0x120;
          inline constexpr uintptr_t HealthDisplayDistance = 0x3d0;
          inline constexpr uintptr_t LocalPlayer = 0x118;
-         inline constexpr uintptr_t LocaleId = 0x100;
+         inline constexpr uintptr_t LocaleId = 0x790;
          inline constexpr uintptr_t MaxZoomDistance = 0x3a0;
          inline constexpr uintptr_t MinZoomDistance = 0x3a4;
          inline constexpr uintptr_t ModelInstance = 0x2d0;
@@ -397,7 +433,7 @@ namespace Offsets {
     }
 
     namespace PlayerConfigurer {
-         inline constexpr uintptr_t Pointer = 0x0;
+         inline constexpr uintptr_t Pointer = 0x92d2ca8;
     }
 
     namespace PlayerMouse {
@@ -442,29 +478,40 @@ namespace Offsets {
     }
 
     namespace RenderView {
-         inline constexpr uintptr_t DeviceD3D11 = 0x0;
-         inline constexpr uintptr_t LightingValid = 0x0;
-         inline constexpr uintptr_t SkyValid = 0x0;
-         inline constexpr uintptr_t VisualEngine = 0x0;
+         inline constexpr uintptr_t DeviceD3D11 = 0x10;
+         // LightingValid: NOT FOUND - the game has no known value to match it against
+         // SkyValid: NOT FOUND - the game has no known value to match it against
+         inline constexpr uintptr_t VisualEngine = 0x20;
     }
 
     namespace RunService {
-         inline constexpr uintptr_t HeartbeatFPS = 0xb3;
-         inline constexpr uintptr_t HeartbeatTask = 0x3548;
+         inline constexpr uintptr_t HeartbeatFPS = 0xc8;
+         inline constexpr uintptr_t HeartbeatTask = 0xd8;
     }
 
     namespace Script {
-         inline constexpr uintptr_t ByteCode = 0x0;
+         inline constexpr uintptr_t ByteCode = 0x178;
          inline constexpr uintptr_t GUID = 0xb8;
          inline constexpr uintptr_t Hash = 0x188;
     }
 
     namespace ScriptContext {
-         inline constexpr uintptr_t RequireBypass = 0x0;
+         // RequireBypass: NOT FOUND - the game has no known value to match it against
     }
 
     namespace Seat {
          inline constexpr uintptr_t Occupant = 0x200;
+    }
+
+    namespace ShaderName {
+         inline constexpr uintptr_t ForcefieldFS = 0x795e640;
+         inline constexpr uintptr_t GlassFS = 0x795e350;
+         inline constexpr uintptr_t NeonFS = 0x795dd90;
+    }
+
+    namespace ShaderProgram {
+         inline constexpr uintptr_t D3D11VTableRva = 0x75b50a8;
+         inline constexpr uintptr_t VulkanVTableRva = 0x76b26a0;
     }
 
     namespace Sky {
@@ -495,7 +542,7 @@ namespace Offsets {
 
     namespace SpawnLocation {
          inline constexpr uintptr_t AllowTeamChangeOnTouch = 0x1d8;
-         inline constexpr uintptr_t Enabled = 0x174;
+         inline constexpr uintptr_t Enabled = 0x1d9;
          inline constexpr uintptr_t ForcefieldDuration = 0x1d0;
          inline constexpr uintptr_t Neutral = 0x1da;
          inline constexpr uintptr_t TeamColor = 0x1d4;
@@ -507,7 +554,7 @@ namespace Offsets {
     }
 
     namespace StatsItem {
-         inline constexpr uintptr_t Value = 0x1d98;
+         inline constexpr uintptr_t Value = 0x98;
     }
 
     namespace SunRaysEffect {
@@ -533,11 +580,16 @@ namespace Offsets {
          inline constexpr uintptr_t JobName = 0x18;
          inline constexpr uintptr_t JobStart = 0xc8;
          inline constexpr uintptr_t MaxFPS = 0xb0;
-         inline constexpr uintptr_t Pointer = 0x939d9d8;
+         inline constexpr uintptr_t Pointer = 0x939fa88;
     }
 
     namespace Team {
          inline constexpr uintptr_t BrickColor = 0xa0;
+    }
+
+    namespace TechniqueArray {
+         inline constexpr uintptr_t BeginOffset = 0x0;
+         inline constexpr uintptr_t EndOffset = 0x8;
     }
 
     namespace Terrain {
@@ -584,9 +636,14 @@ namespace Offsets {
     namespace VisualEngine {
          inline constexpr uintptr_t Dimensions = 0xb10;
          inline constexpr uintptr_t FakeDataModel = 0xaf0;
-         inline constexpr uintptr_t Pointer = 0x8e87878;
+         inline constexpr uintptr_t Pointer = 0x8e898f8;
          inline constexpr uintptr_t RenderView = 0xc50;
          inline constexpr uintptr_t ViewMatrix = 0x1b0;
+    }
+
+    namespace Weld {
+         inline constexpr uintptr_t Part0 = 0x100;
+         inline constexpr uintptr_t Part1 = 0x110;
     }
 
     namespace WeldConstraint {
@@ -613,5 +670,7 @@ namespace Offsets {
          inline constexpr uintptr_t Primitives = 0x320;
          inline constexpr uintptr_t worldStepsPerSec = 0x8f8;
     }
+
+    
 
 }
