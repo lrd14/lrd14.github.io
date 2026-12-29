@@ -37,7 +37,7 @@ namespace Offsets {
     }
 
     namespace FastClusterEntity {
-         inline constexpr uintptr_t VTableRva = 0x76184D0;
+         inline constexpr uintptr_t VTableRva = 0x761a5b0;
          inline constexpr uintptr_t RenderQueueId = 0x10;
          inline constexpr uintptr_t TechniqueArrayPtr = 0x70;
          inline constexpr uintptr_t ClusterNode = 0x8;
@@ -77,16 +77,16 @@ namespace Offsets {
     }
 
     namespace WorldRoot {
-         inline constexpr uintptr_t BoundFnOffset = 0xB0;
-         inline constexpr uintptr_t RaycastDescriptorRva = 0x8AD1630;
-         inline constexpr uintptr_t FindPartOnRayDescriptorRva = 0x8AD21F0;
-         inline constexpr uintptr_t FindPartOnRayWithIgnoreListDescriptorRva = 0x8AD22D0;
-         inline constexpr uintptr_t FindPartOnRayWithWhitelistDescriptorRva = 0x8AD23B0;
-         inline constexpr uintptr_t RaycastCachedTerrainDescriptorRva = 0x8AD0AE0;
-         inline constexpr uintptr_t RaycastBatchedDescriptorRva = 0x0;
-         inline constexpr uintptr_t RaycastTerrainDescriptorRva = 0x0;
-         inline constexpr uintptr_t BlockcastDescriptorRva = 0x8AD0C90;
-         inline constexpr uintptr_t ShapecastDescriptorRva = 0x8AD18B0;
-         inline constexpr uintptr_t SpherecastDescriptorRva = 0x8AD1B40;
+         inline constexpr uintptr_t BlockcastDescriptorRva = 0x8ad2d10;
+         inline constexpr uintptr_t BoundFnOffset = 0xb0;
+         inline constexpr uintptr_t FindPartOnRayDescriptorRva = 0x8ad4270;
+         inline constexpr uintptr_t FindPartOnRayWithIgnoreListDescriptorRva = 0x8ad4350;
+         inline constexpr uintptr_t FindPartOnRayWithWhitelistDescriptorRva = 0x8ad4430;
+         // RaycastBatchedDescriptorRva: NOT FOUND - WorldRoot has no function called RaycastBatched in this version
+         inline constexpr uintptr_t RaycastCachedTerrainDescriptorRva = 0x8ad2b60;
+         inline constexpr uintptr_t RaycastDescriptorRva = 0x8ad36b0;
+         // RaycastTerrainDescriptorRva: NOT FOUND - WorldRoot has no function called RaycastTerrain in this version
+         inline constexpr uintptr_t ShapecastDescriptorRva = 0x8ad3930;
+         inline constexpr uintptr_t SpherecastDescriptorRva = 0x8ad3bc0;
     }
 }
