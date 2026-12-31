@@ -671,6 +671,18 @@ namespace Offsets {
          inline constexpr uintptr_t worldStepsPerSec = 0x8f8;
     }
 
-    
+    namespace WorldRoot {
+         inline constexpr uintptr_t BlockcastDescriptorRva = 0x8ad2d10;
+         inline constexpr uintptr_t BoundFnOffset = 0xb0;
+         inline constexpr uintptr_t FindPartOnRayDescriptorRva = 0x8ad4270;
+         inline constexpr uintptr_t FindPartOnRayWithIgnoreListDescriptorRva = 0x8ad4350;
+         inline constexpr uintptr_t FindPartOnRayWithWhitelistDescriptorRva = 0x8ad4430;
+         // RaycastBatchedDescriptorRva: NOT FOUND - WorldRoot has no function called RaycastBatched in this version
+         inline constexpr uintptr_t RaycastCachedTerrainDescriptorRva = 0x8ad2b60;
+         inline constexpr uintptr_t RaycastDescriptorRva = 0x8ad36b0;
+         // RaycastTerrainDescriptorRva: NOT FOUND - WorldRoot has no function called RaycastTerrain in this version
+         inline constexpr uintptr_t ShapecastDescriptorRva = 0x8ad3930;
+         inline constexpr uintptr_t SpherecastDescriptorRva = 0x8ad3bc0;
+    }
 
 }
